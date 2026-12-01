@@ -14,6 +14,8 @@ select = ["E9", "F", "B", "RUF006", "ASYNC"]
 ignore = ["B008"]
 
 [tool.pytest.ini_options]
+# 让 `pytest` 与 `python -m pytest` 行为一致（前者不会把当前目录放进 sys.path）
+pythonpath = ["."]
 asyncio_mode = "auto"
 testpaths = ["tests"]
 filterwarnings = [

@@ -164,7 +164,7 @@ async def _backfill_dify_risk(snapshot_task, session_id: str, level: str) -> Non
     否则会补写到上一轮的行上（同一会话同一时刻只跑一轮管线）。
     """
 
-    from app.ai.analysis.service import update_dify_risk_level
+    from app.ai.analysis.record import update_dify_risk_level
 
     if snapshot_task is not None:
         try:
@@ -192,7 +192,7 @@ async def _backfill_fallback_risk(
        否则会补写到上一轮的行上；
     3. 失败只是没有第二意见，不影响任何用户可见行为（内部已吞掉异常）。
     """
-    from app.ai.analysis.service import update_fallback_risk_level
+    from app.ai.analysis.record import update_fallback_risk_level
     from app.ai.runtime import risk_judge
 
     if not risk_judge.is_enabled():
@@ -865,7 +865,7 @@ def register_socket_events(sio, log):
         from app.ai.runtime import opensmile as _oss
         from app.ai.runtime import fusion as _fs
         from app.crisis import service as _crisis
-        from app.ai.analysis.service import (
+        from app.ai.analysis.record import (
             AnalysisSnapshot as _AnalysisSnapshot,
             save_snapshot as _save_analysis_snapshot,
         )
