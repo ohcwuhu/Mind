@@ -19,7 +19,7 @@ scheduler = AsyncIOScheduler()
 async def _run_expire_orders() -> None:
     try:
         async with AsyncSessionLocal() as db:
-            from app.billing.orders import expire_pending_orders
+            from app.billing.service import expire_pending_orders
 
             closed = await expire_pending_orders(db)
             if closed:
