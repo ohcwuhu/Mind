@@ -1,4 +1,4 @@
-# ---- Python ----
+﻿# ---- Python ----
 __pycache__/
 *.py[cod]
 *.eggs
@@ -19,8 +19,8 @@ htmlcov/
 *.key
 
 # ---- 运行时产物 ----
-backend/data/uploads/
-backend/data/exports/
+backend/uploads/
+backend/exports/
 backend/logs/
 *.log
 backend/experiments/results/*.json
