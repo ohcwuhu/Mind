@@ -36,7 +36,7 @@ from __future__ import annotations
 import json
 import re
 
-from app.ai.coach import stage_service as _stage
+from app.ai.mirror import service as _stage
 
 #: 与 Dify「普通心理教练」节点同源的教练方法论。
 #: 语音场景只保留"简短、适合播报"这一条长度约束，具体字数由
