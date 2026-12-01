@@ -97,7 +97,7 @@ export TEST_DATABASE_URL="mysql+asyncmy://<user>:<pass>@127.0.0.1:3306/mindbasic
 pytest -q
 ```
 
-集成测试必须显式提供独立测试库，避免误连开发库。仅跑不依赖数据库的单元测试可使用 `pytest --noconftest tests/unit`。
+集成测试必须显式提供独立测试库，避免误连开发库；未提供时测试会在收集阶段直接失败并提示原因。`pytest --collect-only` 可在无数据库时检查用例是否可导入。
 
 ## 配置说明
 
