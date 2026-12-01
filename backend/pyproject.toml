@@ -1,0 +1,21 @@
+[project]
+name = "mindbasic-backend"
+version = "1.0.0"
+description = "MindBasic 心理健康陪伴平台 · 服务端"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["app/ai/voice/_vendor"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B", "RUF006", "ASYNC"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

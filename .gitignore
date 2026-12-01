@@ -1,0 +1,39 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.eggs
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- 配置与密钥（禁止提交） ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- 运行时产物 ----
+backend/data/uploads/
+backend/data/exports/
+backend/logs/
+*.log
+backend/experiments/results/*.json
+backend/experiments/results/*.csv
+
+# ---- Node ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
